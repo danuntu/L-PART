@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>L-PART · LaSalle Parish Animal Response Team</title>
+<meta name="description" content="Volunteer dog recovery & care across LaSalle Parish. Adoptable dogs, stats, meetings, donation wishlist, and volunteer signup." />
+<style>
+  :root{
+    --brand:#c62828; --brand-dark:#b71c1c; --ink:#222; --muted:#666;
+    --bg:#f7f7f7; --card:#fff; --line:#e8e8e8; --ok:#2e7d32; --info:#1565c0;
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  a{color:var(--info);text-decoration:none} a:hover{text-decoration:underline}
+  header.hero{background:var(--brand);color:#fff;padding:2.25rem 1rem;text-align:center}
+  .container{max-width:1100px;margin:0 auto;padding:0 1rem}
+  h1{margin:0;font-size:2rem}
+  .tagline{margin:.4rem 0 0 0;opacity:.95}
+  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .button{display:inline-block;background:#fff;color:var(--brand);border:2px solid #fff;
+    padding:.65rem 1rem;border-radius:999px;font-weight:800}
+  .button.alt{background:transparent;color:#fff;border-color:#fff}
+  .section{padding:1.2rem 0}
+  .section h2{color:var(--brand);font-size:1.35rem;margin:.2rem 0 1rem}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden}
+  .pad{padding:1rem}
+  /* Stats */
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1rem;text-align:center}
+  .stat .num{font-size:1.8rem;font-weight:900}
+  .stat .lbl{color:var(--muted);font-weight:600}
+  /* Adoptables */
+  .dogs{grid-template-columns:repeat(12,1fr)}
+  .dog{grid-column:span 4}
+  .dog img{width:100%;height:220px;object-fit:cover;display:block}
+  .dog .name{font-weight:900;font-size:1.1rem}
+  .dog .meta{color:var(--muted);font-size:.95rem}
+  /* Meetings */
+  .meet-item{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:.8rem 0}
+  .meet-item:first-child{border-top:none}
+  .meet-date{font-weight:800;color:var(--brand)}
+  /* Donate */
+  .donate-wrap{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+  .wish li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:.35rem 0;border-top:1px dashed var(--line)}
+  .wish li:first-child{border-top:none}
+  .qty{width:75px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:.6rem 1rem;font-weight:800;cursor:pointer}
+  .btn:hover{background:var(--brand-dark)}
+  .ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+  /* Footer */
+  footer{padding:1.5rem 1rem;text-align:center;color:#555}
+  footer .small{font-size:.9rem}
+  /* Responsive */
+  @media (max-width:980px){
+    .dogs .dog{grid-column:span 6}
+    .donate-wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .dogs .dog{grid-column:span 12}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>LaSalle Parish Animal Response Team (L-PART)</h1>
+    <p class="tagline">Volunteer Dog Recovery & Care across LaSalle Parish</p>
+    <div class="cta">
+      <a class="button" href="volunteer_form.html">Apply to Volunteer</a>
+      <a class="button alt" href="volunteer_interaction_log.html">Volunteer Interaction Log</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Stats -->
+  <section class="section" id="stats">
+    <h2>Our Impact</h2>
+    <div class="grid stats" id="statsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- Adoptable Dogs -->
+  <section class="section" id="adopt">
+    <h2>Dogs Available for Adoption</h2>
+    <div class="grid dogs" id="dogsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- Meetings -->
+  <section class="section" id="meetings">
+    <h2>Volunteer Meetings & Events</h2>
+    <div class="card pad" id="meetList">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- Donate -->
+  <section class="section" id="donate">
+    <h2>Donate Supplies</h2>
+    <div class="donate-wrap">
+      <div class="card pad">
+        <p>Choose items to pledge and click <b>Send Pledge</b>. Your email app will open with a pre-filled message to our coordinator.</p>
+        <ul class="wish" id="wishList">
+          <!-- Filled by JS -->
+        </ul>
+        <div class="actions">
+          <button class="btn" id="sendPledge">Send Pledge Email</button>
+          <button class="btn ghost" id="clearPledge">Clear</button>
+        </div>
+        <p style="color:var(--muted);margin-top:.6rem">Prefer to coordinate by phone? Call <b id="donatePhone">(318) 555-0198</b>.</p>
+      </div>
+      <div class="card pad">
+        <h3 style="margin:.2rem 0 .6rem 0;color:var(--brand)">Drop-off Locations</h3>
+        <p><b>Fire Station #1 (Jena)</b><br>123 Main St, Jena, LA • M–F 9a–5p</p>
+        <p><b>Veterinary Clinic</b><br>456 Oak Ave, Good Pine, LA • Sat 9a–1p</p>
+        <p><b>Contact</b><br><span id="coordName">Coordinator: Jane Smith</span><br><a id="coordEmail" href="mailto:lpart.coordinator@example.com">lpart.coordinator@example.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="small">
+    Inside town limits, contact the <b>Town Dog Catcher</b>. L-PART volunteers serve the rural areas of LaSalle Parish.<br>
+    “Neighbors helping neighbors — and the dogs who depend on us.”
+  </div>
+</footer>
+
+<script>
+/* -----------------------
+   CONFIG DATA (edit here)
+------------------------*/
+const CONFIG = {
+  contact: {
+    coordinatorName: "Jane Smith",
+    email: "lpart.coordinator@example.com",
+    phone: "(318) 555-0198"
+  },
+  stats: {
+    rescued: 37,
+    reunited: 18,
+    fostered: 12,
+    volunteers: 24
+  },
+  adoptableDogs: [
+    {
+      name: "Buddy",
+      sex: "Male",
+      age: "2 years",
+      size: "Medium",
+      photo: "https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1600&auto=format&fit=crop",
+      blurb: "Friendly, loves car rides, good with kids.",
+      contact: "adopt@lpart.org"
+    },
+    {
+      name: "Daisy",
+      sex: "Female",
+      age: "8 months",
+      size: "Small",
+      photo: "https://images.unsplash.com/photo-1521302200778-33500795e128?q=80&w=1600&auto=format&fit=crop",
+      blurb: "Shy at first, warms up quickly. Vet-checked.",
+      contact: "adopt@lpart.org"
+    },
+    {
+      name: "Copper",
+      sex: "Male",
+      age: "3–4 years",
+      size: "Large",
+      photo: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1600&auto=format&fit=crop",
+      blurb: "Calm temperament, leash trained, heartworm negative.",
+      contact: "adopt@lpart.org"
+    }
+  ],
+  meetings: [
+    { date: "Nov 05, 2025", time: "6:30 PM", where: "Fire Station #1 – Training Room",
+      notes: "Intro orientation + gear check. New volunteers welcome." },
+    { date: "Nov 19, 2025", time: "6:30 PM", where: "Veterinary Clinic – Community Room",
+      notes: "Handling & Safety Guidelines refresher; transport rota sign-ups." },
+    { date: "Dec 03, 2025", time: "6:30 PM", where: "Library – Conference A",
+      notes: "Fundraising planning for winter supplies drive." }
+  ],
+  wishlist: [
+    { item: "Dry dog food (20–30 lb)", suggestedQty: 1 },
+    { item: "Canned dog food (12-pack)", suggestedQty: 2 },
+    { item: "Shampoo & grooming wipes", suggestedQty: 2 },
+    { item: "Leashes & slip leads", suggestedQty: 4 },
+    { item: "Crates / carriers", suggestedQty: 1 },
+    { item: "Kennel or adequate shelter", suggestedQty: 1 },
+    { item: "Blankets & towels", suggestedQty: 6 },
+    { item: "Toys (durable)", suggestedQty: 3 }
+  ]
+};
+
+/* -----------------------
+   RENDERING
+------------------------*/
+function $(sel, root=document){ return root.querySelector(sel); }
+function el(tag, attrs={}, children=[]){
+  const e = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class") e.className = v;
+    else if(k==="html") e.innerHTML = v;
+    else e.setAttribute(k,v);
+  });
+  (Array.isArray(children)?children:[children]).forEach(c=>{
+    if(c==null) return;
+    if(typeof c === "string") e.appendChild(document.createTextNode(c));
+    else e.appendChild(c);
+  });
+  return e;
+}
+
+// Stats
+(function renderStats(){
+  const g = $("#statsGrid");
+  const map = [
+    {k:"rescued", label:"Dogs Rescued"},
+    {k:"reunited", label:"Reunited with Owners"},
+    {k:"fostered", label:"Placed in Foster"},
+    {k:"volunteers", label:"Active Volunteers"}
+  ];
+  map.forEach(({k,label})=>{
+    g.appendChild(
+      el("div",{class:"stat"},
+        [el("div",{class:"num",html:String(CONFIG.stats[k])}),
+         el("div",{class:"lbl",html:label})])
+    );
+  });
+})();
+
+// Dogs
+(function renderDogs(){
+  const g = $("#dogsGrid");
+  CONFIG.adoptableDogs.forEach(d=>{
+    const card = el("div",{class:"card dog"},
+      [el("img",{src:d.photo, alt:d.name}),
+       el("div",{class:"pad"},
+         [el("div",{class:"name"}, d.name),
+          el("div",{class:"meta"}, `${d.sex} • ${d.age} • ${d.size}`),
+          el("p",{}, d.blurb),
+          el("a",{href:`mailto:${d.contact}?subject=Adoption inquiry: ${encodeURIComponent(d.name)}`},
+            "Email about adoption →")
+        ])
+      ]);
+    g.appendChild(card);
+  });
+})();
+
+// Meetings
+(function renderMeetings(){
+  const wrap = $("#meetList");
+  CONFIG.meetings.forEach(m=>{
+    wrap.appendChild(
+      el("div",{class:"meet-item"},
+        [el("div",{class:"meet-date"}, `${m.date} · ${m.time}`),
+         el("div",{}, [el("div",{html:`<b>${m.where}</b>`}), el("div",{}, m.notes)])])
+    );
+  });
+})();
+
+// Wishlist
+(function renderWishlist(){
+  $("#coordEmail").href = `mailto:${CONFIG.contact.email}`;
+  $("#coordEmail").textContent = CONFIG.contact.email;
+  $("#coordName").textContent = `Coordinator: ${CONFIG.contact.coordinatorName}`;
+  $("#donatePhone").textContent = CONFIG.contact.phone;
+
+  const ul = $("#wishList");
+  CONFIG.wishlist.forEach((w,i)=>{
+    const li = el("li",{},[
+      el("span",{}, w.item),
+      el("span",{}, [
+        el("input",{type:"number",min:"0",value:String(w.suggestedQty),class:"qty",id:`wish-${i}`})
+      ])
+    ]);
+    ul.appendChild(li);
+  });
+
+  $("#sendPledge").addEventListener("click", ()=>{
+    const lines = [];
+    CONFIG.wishlist.forEach((w,i)=>{
+      const q = Number($("#wish-"+i).value || 0);
+      if(q>0) lines.push(`${w.item}: ${q}`);
+    });
+    const subject = encodeURIComponent("L-PART Supply Pledge");
+    const body = encodeURIComponent(
+`Hello L-PART,
+I'd like to pledge the following supplies:
+
+${lines.join("\n") || "(no items selected)"}
+
+My contact info:
+Name:
+Phone:
+Pickup/Drop-off preference:
+
+Thank you!`
+    );
+    const mailto = `mailto:${CONFIG.contact.email}?subject=${subject}&body=${body}`;
+    window.location.href = mailto;
+  });
+
+  $("#clearPledge").addEventListener("click", ()=>{
+    CONFIG.wishlist.forEach((_,i)=> $("#wish-"+i).value = 0);
+  });
+})();
+</script>
+</body>
+</html>
